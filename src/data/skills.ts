@@ -30,4 +30,11 @@ export const skillCategories: SkillCategory[] = [
     icon: 'wrench',
     items: ['Git', 'GitHub', 'VS Code', 'XAMPP', 'Postman', 'Figma'],
   },
+  {
+    id: 'ai',
+    title: 'AI-Native',
+    description: 'AI assistants I work with while building, debugging, and learning',
+    icon: 'sparkles',
+    items: ['Claude', 'ChatGPT', 'Gemini'],
+  },
 ];

@@ -17,12 +17,15 @@ const FALLBACKS: Record<string, LucideIcon> = {
   'face-api.js': ScanFace,
 };
 
+/** Glyphs not drawn on the default 24×24 grid. */
+const VIEW_BOXES: Record<string, string> = { ChatGPT: '0 0 512 512' };
+
 export function TechIcon({ name, className }: { name: string; className?: string }) {
   const path = techIconPaths[ALIASES[name] ?? name];
 
   if (path) {
     return (
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" className={className}>
+      <svg viewBox={VIEW_BOXES[name] ?? '0 0 24 24'} fill="currentColor" aria-hidden="true" focusable="false" className={className}>
         <path d={path} />
       </svg>
     );

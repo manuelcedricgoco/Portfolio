@@ -1,4 +1,4 @@
-import { Monitor, Server, Smartphone, Wrench, type LucideIcon } from 'lucide-react';
+import { Monitor, Server, Smartphone, Sparkles, Wrench, type LucideIcon } from 'lucide-react';
 import { Reveal, RevealGroup, RevealItem } from '@/components/Reveal';
 import { Section } from '@/components/Section';
 import { SectionHeading } from '@/components/SectionHeading';
@@ -11,6 +11,7 @@ const categoryIcons: Record<SkillIconKey, LucideIcon> = {
   server: Server,
   smartphone: Smartphone,
   wrench: Wrench,
+  sparkles: Sparkles,
 };
 
 /** Layout per category id (12-column bento on large screens). Unknown ids fall back to half width. */
@@ -19,6 +20,7 @@ const layout: Record<string, { span: string; grid: string }> = {
   backend: { span: 'lg:col-span-5', grid: 'grid-cols-1 min-[420px]:grid-cols-2' },
   mobile: { span: 'lg:col-span-5', grid: 'grid-cols-1 min-[420px]:grid-cols-2' },
   tools: { span: 'lg:col-span-7', grid: 'grid-cols-2 sm:grid-cols-3' },
+  ai: { span: 'lg:col-span-12', grid: 'grid-cols-1 min-[420px]:grid-cols-3' },
 };
 const fallbackLayout = { span: 'lg:col-span-6', grid: 'grid-cols-2 sm:grid-cols-3' };
 

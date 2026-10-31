@@ -35,7 +35,7 @@ export type Project = {
   demo?: string;
 };
 
-export type SkillIconKey = 'monitor' | 'server' | 'smartphone' | 'wrench';
+export type SkillIconKey = 'monitor' | 'server' | 'smartphone' | 'wrench' | 'sparkles';
 
 export type SkillCategory = {
   id: string;
@@ -96,4 +96,21 @@ export type Profile = {
     title: string;
     text: string;
   };
+};
+
+export type AchievementKind = 'award' | 'certificate';
+
+export type Achievement = {
+  id: string;
+  kind: AchievementKind;
+  title: string;
+  /** Who awarded or issued it */
+  issuer: string;
+  /** Shown exactly as on the document, e.g. "August 27, 2025" or "1st Sem, AY 2024–2025" */
+  date: string;
+  /** Short badge on the card, e.g. "Rank 2" or "Participation" */
+  badge: string;
+  /** One factual line taken from the document itself */
+  detail: string;
+  image: string;
 };
