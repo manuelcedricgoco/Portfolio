@@ -4,6 +4,7 @@ export const navLinks = [
   { label: 'Skills', section: 'skills' },
   { label: 'Projects', section: 'projects' },
   { label: 'Journey', section: 'journey' },
+  { label: 'Achievements', section: 'achievements' },
   { label: 'Contact', section: 'contact' },
 ] as const;
 

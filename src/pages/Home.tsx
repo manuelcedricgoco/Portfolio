@@ -1,4 +1,5 @@
 import { About } from '@/sections/About';
+import { Achievements } from '@/sections/Achievements';
 import { Contact } from '@/sections/Contact';
 import { GithubSection } from '@/sections/GithubSection';
 import { Hero } from '@/sections/Hero';
@@ -15,6 +16,7 @@ export default function Home() {
       <Skills />
       <Projects />
       <Journey />
+      <Achievements />
       <Services />
       <GithubSection />
       <Contact />

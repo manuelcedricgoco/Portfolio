@@ -12,12 +12,14 @@ type ImageLightboxProps = {
   title: string;
   onClose: () => void;
   onChange: (index: number) => void;
+  /** What the images are, used in accessible labels. */
+  noun?: string;
 };
 
 const controlClass =
   'inline-flex size-11 items-center justify-center rounded-full bg-black/65 text-white ring-1 ring-white/30 backdrop-blur transition-colors hover:bg-black/85';
 
-export function ImageLightbox({ images, index, title, onClose, onChange }: ImageLightboxProps) {
+export function ImageLightbox({ images, index, title, onClose, onChange, noun = 'screenshot' }: ImageLightboxProps) {
   const open = index !== null;
   const dialogRef = useRef<HTMLDivElement>(null);
   const count = images.length;
@@ -45,7 +47,7 @@ export function ImageLightbox({ images, index, title, onClose, onChange }: Image
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label={`${title} screenshots`}
+          aria-label={`${title} ${noun}s`}
           tabIndex={-1}
           className="fixed inset-0 z-[80] flex flex-col gap-4 bg-black/85 p-4 backdrop-blur-sm sm:p-6"
           initial={{ opacity: 0 }}
@@ -63,7 +65,7 @@ export function ImageLightbox({ images, index, title, onClose, onChange }: Image
                 {index + 1} / {count}
               </span>
             </p>
-            <button type="button" onClick={onClose} aria-label="Close screenshot viewer" className={controlClass}>
+            <button type="button" onClick={onClose} aria-label={`Close ${noun} viewer`} className={controlClass}>
               <X className="size-5" aria-hidden="true" />
             </button>
           </div>
@@ -77,7 +79,7 @@ export function ImageLightbox({ images, index, title, onClose, onChange }: Image
             <m.img
               key={current.src}
               src={current.src}
-              alt={`${title}: ${current.caption}`}
+              alt={title === current.caption ? title : `${title}: ${current.caption}`}
               className="max-h-full max-w-full rounded-lg object-contain shadow-2xl"
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -87,7 +89,7 @@ export function ImageLightbox({ images, index, title, onClose, onChange }: Image
               <>
                 <button
                   type="button"
-                  aria-label="Previous screenshot"
+                  aria-label={`Previous ${noun}`}
                   onClick={() => onChange((index - 1 + count) % count)}
                   className={`${controlClass} absolute left-0 sm:left-2`}
                 >
@@ -95,7 +97,7 @@ export function ImageLightbox({ images, index, title, onClose, onChange }: Image
                 </button>
                 <button
                   type="button"
-                  aria-label="Next screenshot"
+                  aria-label={`Next ${noun}`}
                   onClick={() => onChange((index + 1) % count)}
                   className={`${controlClass} absolute right-0 sm:right-2`}
                 >
