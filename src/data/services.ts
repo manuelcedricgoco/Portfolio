@@ -9,7 +9,7 @@ export const services: Service[] = [
     title: 'Web Applications',
     description: 'Responsive web applications and information systems.',
     icon: 'globe',
-    examples: ['sems', 'bms', 'mtpms'],
+    examples: ['ipmats', 'sems', 'bms', 'mtpms'],
   },
   {
     title: 'Management Systems',
@@ -21,7 +21,7 @@ export const services: Service[] = [
     title: 'Dashboard Interfaces',
     description: 'Administrative dashboards with charts, tables, filters, and data visualization.',
     icon: 'layout-dashboard',
-    examples: ['bms', 'mtpms'],
+    examples: ['ipmats', 'bms', 'mtpms'],
   },
   {
     title: 'UI Implementation',
@@ -31,8 +31,8 @@ export const services: Service[] = [
   },
   {
     title: 'Mobile Applications',
-    description: 'React Native / Expo applications.',
+    description: 'React Native applications, built as part of a development team.',
     icon: 'smartphone',
-    status: 'Currently learning',
+    examples: ['rbim'],
   },
 ];

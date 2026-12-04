@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { ProjectVisualKind } from '@/data/types';
 import { cn } from '@/utils/cn';
 
@@ -16,10 +17,11 @@ export function ProjectVisual({ kind, title, slug, className }: ProjectVisualPro
   return (
     <div role="img" aria-label={`Screenshot placeholder for ${title}`} className={cn('relative overflow-hidden bg-elevated', className)}>
       <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden="true" focusable="false">
-        <Chrome />
+        {kind === 'mobile' ? <rect width="640" height="400" className="fill-bg" /> : <Chrome />}
         {kind === 'dashboard' && <Dashboard />}
         {kind === 'events' && <Events />}
         {kind === 'map' && <MapView />}
+        {kind === 'mobile' && <MobileScreens />}
       </svg>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center p-3">
         <span className="rounded-full border border-line-strong bg-surface/90 px-3 py-1 text-xs text-muted backdrop-blur">
@@ -197,6 +199,69 @@ function MapView() {
       {[28, 44, 36, 58, 48].map((h, i) => (
         <rect key={i} x={474 + i * 24} y={348 - h} width="14" height={h} rx="3" className="fill-accent-soft" />
       ))}
+    </>
+  );
+}
+
+function Phone({ x, children }: { x: number; children: ReactNode }) {
+  return (
+    <g>
+      <rect x={x} y="28" width="150" height="300" rx="22" className="fill-surface stroke-line-strong" strokeWidth="2" />
+      <rect x={x + 55} y="38" width="40" height="6" rx="3" className="fill-elevated" />
+      {children}
+    </g>
+  );
+}
+
+function MobileScreens() {
+  return (
+    <>
+      {/* Home: totals and actions */}
+      <Phone x={95}>
+        <rect x="109" y="58" width="70" height="9" rx="4.5" className="fill-accent" />
+        <rect x="109" y="78" width="122" height="54" rx="8" className="fill-accent-soft" />
+        <rect x="119" y="90" width="40" height="7" rx="3.5" className="fill-elevated" />
+        <rect x="119" y="106" width="54" height="14" rx="4" className="fill-line-strong" />
+        {[0, 1].map((i) => (
+          <g key={i}>
+            <rect x={109 + i * 64} y="142" width="58" height="50" rx="8" className="fill-elevated" />
+            <circle cx={124 + i * 64} cy="158" r="7" className={i === 0 ? 'fill-accent' : 'fill-accent-soft'} />
+            <rect x={117 + i * 64} y="174" width="40" height="6" rx="3" className="fill-line-strong" />
+          </g>
+        ))}
+        {[0, 1, 2].map((i) => (
+          <rect key={i} x="109" y={204 + i * 26} width="122" height="18" rx="6" className="fill-elevated" />
+        ))}
+        <rect x="109" y="290" width="122" height="24" rx="12" className="fill-accent" />
+      </Phone>
+      {/* Guided survey form */}
+      <Phone x={245}>
+        <rect x="259" y="58" width="90" height="9" rx="4.5" className="fill-line-strong" />
+        {[0, 1, 2, 3].map((i) => (
+          <rect key={i} x={259 + i * 32} y="76" width="26" height="5" rx="2.5" className={i < 2 ? 'fill-accent' : 'fill-elevated'} />
+        ))}
+        {[0, 1, 2, 3, 4].map((i) => (
+          <g key={i}>
+            <rect x="259" y={96 + i * 36} width={50 + ((i * 17) % 30)} height="6" rx="3" className="fill-elevated" />
+            <rect x="259" y={106 + i * 36} width="122" height="18" rx="5" className="fill-bg stroke-line" />
+          </g>
+        ))}
+        <rect x="259" y="290" width="56" height="24" rx="12" className="fill-elevated" />
+        <rect x="325" y="290" width="56" height="24" rx="12" className="fill-accent" />
+      </Phone>
+      {/* Data sync list */}
+      <Phone x={395}>
+        <rect x="409" y="58" width="60" height="9" rx="4.5" className="fill-line-strong" />
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <g key={i}>
+            <rect x="409" y={80 + i * 34} width="122" height="28" rx="7" className="fill-elevated" />
+            <rect x="417" y={88 + i * 34} width="56" height="5" rx="2.5" className="fill-line-strong" />
+            <rect x="417" y={98 + i * 34} width="36" height="4" rx="2" className="fill-bg" />
+            <rect x="491" y={89 + i * 34} width="32" height="10" rx="5" className={i < 2 ? 'fill-accent-soft' : 'fill-accent'} />
+          </g>
+        ))}
+        <rect x="409" y="290" width="122" height="24" rx="12" className="fill-accent" />
+      </Phone>
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { m } from 'framer-motion';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Users, Video } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ButtonLink, buttonClasses } from '@/components/Button';
 import { ProjectVideo } from '@/components/ProjectVideo';
@@ -10,6 +10,7 @@ import type { Project } from '@/data/types';
 import { prefetchProjectDetails } from '@/lib/routes';
 import { EASE } from '@/lib/variants';
 import { cn } from '@/utils/cn';
+import { getProjectGuides } from '@/utils/projectGuides';
 import { getProjectImages } from '@/utils/projectImages';
 import { getProjectVideo } from '@/utils/projectVideos';
 
@@ -26,6 +27,7 @@ type ProjectCardProps = {
 export function ProjectCard({ project, featured = false, index = 0 }: ProjectCardProps) {
   const cover = getProjectImages(project)[0];
   const video = getProjectVideo(project);
+  const guideCount = getProjectGuides(project).length;
   const to = `/projects/${project.slug}`;
   const tags = project.technologies.slice(0, MAX_TAGS);
   const extra = project.technologies.length - tags.length;
@@ -77,8 +79,16 @@ export function ProjectCard({ project, featured = false, index = 0 }: ProjectCar
             aria-hidden="true"
             className="absolute inset-0 bg-linear-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
-          <span className="absolute top-3 right-3 rounded-full border border-line-strong bg-surface/90 px-2.5 py-1 text-xs font-medium text-fg backdrop-blur">
-            {project.type}
+          <span className="absolute top-3 right-3 flex flex-wrap justify-end gap-1.5">
+            {project.team && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-line-strong bg-surface/90 px-2.5 py-1 text-xs font-medium text-fg backdrop-blur">
+                <Users className="size-3.5" aria-hidden="true" />
+                {project.team.label}
+              </span>
+            )}
+            <span className="rounded-full border border-line-strong bg-surface/90 px-2.5 py-1 text-xs font-medium text-fg backdrop-blur">
+              {project.type}
+            </span>
           </span>
         </Link>
 
@@ -89,6 +99,7 @@ export function ProjectCard({ project, featured = false, index = 0 }: ProjectCar
             </Link>
           </h3>
           <p className="mt-3 text-[0.95rem] text-muted">{project.summary}</p>
+          {project.team && <p className="mt-2 text-sm text-muted italic">{project.team.note}</p>}
 
           <ul className="mt-4 space-y-2 text-sm text-muted">
             {project.highlights.map((point) => (
@@ -123,9 +134,22 @@ export function ProjectCard({ project, featured = false, index = 0 }: ProjectCar
               View Case Study
               <ArrowRight className="size-4 transition-transform duration-200 group-hover/btn:translate-x-1" aria-hidden="true" />
             </Link>
-            <ButtonLink href={project.github} external variant="secondary" aria-label={`${project.title} on GitHub (opens in a new tab)`}>
-              GitHub
-            </ButtonLink>
+            {project.github && (
+              <ButtonLink href={project.github} external variant="secondary" aria-label={`${project.title} on GitHub (opens in a new tab)`}>
+                GitHub
+              </ButtonLink>
+            )}
+            {guideCount > 0 && (
+              <Link
+                to={`${to}#${project.slug}-guides`}
+                onPointerEnter={prefetchProjectDetails}
+                onFocus={prefetchProjectDetails}
+                className="inline-flex items-center gap-1.5 self-center rounded-sm text-sm text-muted underline-offset-2 transition-colors hover:text-accent-text hover:underline"
+              >
+                <Video className="size-4" aria-hidden="true" />
+                {guideCount} how-to {guideCount === 1 ? 'video' : 'videos'}
+              </Link>
+            )}
           </div>
         </div>
       </article>

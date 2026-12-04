@@ -4,9 +4,11 @@ Drop screenshots into the folder that matches the project's `slug` in `src/data/
 
 ```
 src/assets/images/projects/
+├── ipmats/  ← Infrastructure Project Monitoring and Transparency System
 ├── sems/    ← School Event Management System
 ├── bms/     ← Barangay Management System
-└── mtpms/   ← Mangrove & Tree Planting Monitoring System
+├── mtpms/   ← Mangrove & Tree Planting Monitoring System
+└── rbim/    ← RBIM Mobile App (Enumerator) — not added yet; phone screenshots work fine here
 ```
 
 That's all — **no code changes needed.** Images are discovered automatically.

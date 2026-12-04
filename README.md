@@ -25,8 +25,10 @@ Requires **Node 20.19+ or 22.12+** (a Vite requirement).
 1. **Contact details** — set `email` and `linkedin` in `src/data/profile.ts`. Both stay hidden on the
    site until you do (in dev mode a dashed hint shows where they will appear). Setting `email` also turns the
    contact form into a `mailto:` flow; without it the form explains that nothing was sent.
-2. **Screenshots** — add images to `src/assets/images/projects/<sems|bms|mtpms>/`. They are picked up
-   automatically (see the README in that folder). Until then, clearly labelled placeholders are shown.
+2. **Screenshots and how-to videos** — screenshots live in `src/assets/images/projects/<slug>/` and
+   how-to videos in `src/assets/videos/guides/<slug>/`. Both are picked up automatically (see the READMEs in
+   those folders). SEMS, BMS, MTPMS and IPMATS have both; **RBIM still needs them** — until then, clearly
+   labelled placeholders are shown.
 3. **Case-study wording** — *My role*, *Challenges* and *What I learned* use neutral wording because the
    repositories can't answer them. Rewrite them in your own words in `src/data/projects.ts`.
 4. **Link previews** — copy your deployed address into `.env` as `VITE_SITE_URL=https://…` (no trailing
@@ -50,7 +52,14 @@ Requires **Node 20.19+ or 22.12+** (a Vite requirement).
 
 **Add a project:** append an object to `projects` in `src/data/projects.ts` (copy an existing one), then
 create `src/assets/images/projects/<slug>/` for its screenshots. The card, filter counts, case-study
-page (`/projects/<slug>`), and GitHub panel all update from that one entry.
+page (`/projects/<slug>`), and GitHub panel all update from that one entry. For a team project, set
+`team` (badge + one sentence about your part); for a private repository, leave out `github` and set
+`repoNote` — the GitHub buttons and the GitHub panel entry are then hidden.
+
+**Add how-to videos:** put numbered MP4 files in `src/assets/videos/guides/<slug>/`, each with an optional
+`<name>-poster.webp`. A double dash in the file name becomes a colon in the title, so
+`02-admin--verify-and-monitor-survival.mp4` is shown as "Admin: verify and monitor survival". They appear in
+the case study's *How to use* section, and the card shows a "N how-to videos" link.
 
 **Add a technology icon:** paste its 24×24 `d` path from [simpleicons.org](https://simpleicons.org) into
 `src/assets/icons/techIcons.ts`. Unknown technologies fall back to a neutral icon.
@@ -62,7 +71,7 @@ the GitHub API.
 
 ```
 src/
-├── assets/            icons (tech glyph paths) and project screenshots
+├── assets/            icons (tech glyph paths), project screenshots, and demo / how-to videos
 ├── components/        reusable UI: Navbar, Button, ProjectCard, CodePanel, ContactForm, Timeline …
 ├── sections/          Hero, About, Skills, Projects, Journey (+ Education), Services, GithubSection, Contact
 ├── pages/             Home, ProjectDetails (case study), NotFound
