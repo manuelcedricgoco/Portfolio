@@ -1,10 +1,10 @@
-export const PROJECT_FILTERS = ['All', 'Web', 'Management Systems', 'Monitoring Systems', 'Academic Projects'] as const;
+export const PROJECT_FILTERS = ['All', 'Web', 'Mobile', 'Management Systems', 'Monitoring Systems', 'Team Projects', 'Academic Projects'] as const;
 
 export type ProjectFilter = (typeof PROJECT_FILTERS)[number];
 export type ProjectCategory = Exclude<ProjectFilter, 'All'>;
 
 /** Which wireframe the screenshot placeholder draws until real screenshots are added. */
-export type ProjectVisualKind = 'dashboard' | 'events' | 'map';
+export type ProjectVisualKind = 'dashboard' | 'events' | 'map' | 'mobile';
 
 export type Project = {
   /** URL segment and screenshot folder name: /projects/<slug> ↔ src/assets/images/projects/<slug>/ */
@@ -29,10 +29,22 @@ export type Project = {
   problem: string;
   solution: string;
   role: string;
+  /** Set for projects built with a team: who I was on it, shown on the card and the case study. */
+  team?: {
+    /** Short badge text, e.g. "Team project" */
+    label: string;
+    /** One factual sentence about the team and my part in it */
+    note: string;
+  };
   challenges: string[];
   learned: string[];
-  github: string;
+  /** Public repository. Leave it out for private/team repositories. */
+  github?: string;
+  /** Shown instead of the repository name when there is no public repository */
+  repoNote?: string;
   demo?: string;
+  /** Extra line shown in the "How to use" section until how-to videos are added */
+  mediaNote?: string;
 };
 
 export type SkillIconKey = 'monitor' | 'server' | 'smartphone' | 'wrench' | 'sparkles';

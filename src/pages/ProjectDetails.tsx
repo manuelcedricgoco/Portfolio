@@ -1,9 +1,10 @@
 import { m } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Check, ImageIcon } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Check, Globe, ImageIcon, Lock, Users, Video } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { GithubIcon } from '@/components/BrandIcons';
 import { ButtonLink, buttonClasses } from '@/components/Button';
+import { GuidePlayer } from '@/components/GuidePlayer';
 import { ImageLightbox } from '@/components/ImageLightbox';
 import { ProjectVideo } from '@/components/ProjectVideo';
 import { ProjectVisual } from '@/components/ProjectVisual';
@@ -14,6 +15,7 @@ import { profile } from '@/data/profile';
 import { getAdjacentProjects, getProject, repoName } from '@/data/projects';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { EASE } from '@/lib/variants';
+import { getProjectGuides } from '@/utils/projectGuides';
 import { getProjectImages } from '@/utils/projectImages';
 import { getProjectVideo } from '@/utils/projectVideos';
 import NotFound from './NotFound';
@@ -21,7 +23,7 @@ import NotFound from './NotFound';
 function CaseSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id}>
-      <h2 id={id} className="text-2xl font-semibold sm:text-[1.7rem]">
+      <h2 id={id} className="scroll-mt-28 text-2xl font-semibold sm:text-[1.7rem]">
         {title}
       </h2>
       <div className="mt-5">{children}</div>
@@ -47,7 +49,17 @@ export default function ProjectDetails() {
   const project = getProject(slug);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  const { hash } = useLocation();
+
   useDocumentTitle(project ? `${project.title} — Case Study | ${profile.name}` : undefined);
+
+  // This page is lazy-loaded, so a #section link (e.g. "#sems-guides" from a project card) can arrive
+  // before the target exists. Scroll to it once the case study has rendered.
+  useEffect(() => {
+    if (!hash) return;
+    const frame = requestAnimationFrame(() => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ block: 'start' }));
+    return () => cancelAnimationFrame(frame);
+  }, [hash, project?.slug]);
 
   if (!project) {
     return <NotFound title="Project not found" description="That project doesn’t exist. Head back to the projects section to see what’s available." />;
@@ -55,6 +67,7 @@ export default function ProjectDetails() {
 
   const images = getProjectImages(project);
   const video = getProjectVideo(project);
+  const guides = getProjectGuides(project);
   const adjacent = getAdjacentProjects(project.slug);
   const id = (name: string) => `${project.slug}-${name}`;
 
@@ -86,10 +99,31 @@ export default function ProjectDetails() {
           {project.title}
         </h1>
         <p className="mt-5 max-w-[62ch] text-lg text-muted">{project.summary}</p>
+        {project.team && (
+          <p className="mt-5 flex max-w-[62ch] gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-[0.95rem] text-muted">
+            <Users className="mt-0.5 size-5 shrink-0 text-accent-text" aria-hidden="true" />
+            <span>
+              <strong className="font-semibold text-fg">{project.team.label}.</strong> {project.team.note}
+            </span>
+          </p>
+        )}
         <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href={project.github} external size="lg" icon={<GithubIcon className="size-[18px]" />}>
-            View on GitHub
-          </ButtonLink>
+          {project.demo && (
+            <ButtonLink href={project.demo} external size="lg" icon={<Globe className="size-[18px]" aria-hidden="true" />}>
+              Live demo
+            </ButtonLink>
+          )}
+          {project.github && (
+            <ButtonLink
+              href={project.github}
+              external
+              size="lg"
+              variant={project.demo ? 'secondary' : 'primary'}
+              icon={<GithubIcon className="size-[18px]" />}
+            >
+              View on GitHub
+            </ButtonLink>
+          )}
           <SectionLink section="contact" className={buttonClasses('secondary', 'lg')}>
             Get in touch
           </SectionLink>
@@ -144,6 +178,31 @@ export default function ProjectDetails() {
               ))}
             </ul>
           </CaseSection>
+
+          {(guides.length > 0 || project.mediaNote) && (
+            <CaseSection id={id('guides')} title="How to use">
+              {guides.length > 0 ? (
+                <>
+                  <p className="mb-5 max-w-[62ch] text-[0.95rem] text-muted">
+                    Short screen recordings that walk through the main tasks, step by step. They were recorded with demo
+                    accounts and sample data.
+                  </p>
+                  <GuidePlayer guides={guides} projectTitle={project.title} />
+                </>
+              ) : (
+                <div className="rounded-2xl border border-dashed border-line-strong p-8 text-center">
+                  <Video className="mx-auto size-6 text-faint" aria-hidden="true" />
+                  <p className="mt-3 font-medium">How-to videos coming soon.</p>
+                  {project.mediaNote && <p className="mx-auto mt-2 max-w-[52ch] text-sm text-muted">{project.mediaNote}</p>}
+                  {import.meta.env.DEV && (
+                    <p className="mx-auto mt-2 max-w-[52ch] font-mono text-xs text-muted">
+                      Add videos to src/assets/videos/guides/{project.slug}/ (for example 01-sign-in.mp4) and they appear here automatically.
+                    </p>
+                  )}
+                </div>
+              )}
+            </CaseSection>
+          )}
 
           {project.security && (
             <CaseSection id={id('security')} title="Security practices">
@@ -208,6 +267,15 @@ export default function ProjectDetails() {
                 <dt className="text-sm text-muted">My role</dt>
                 <dd className="mt-1 text-[0.95rem]">{project.role}</dd>
               </div>
+              {project.team && (
+                <div>
+                  <dt className="text-sm text-muted">Team</dt>
+                  <dd className="mt-1 inline-flex items-center gap-2 text-[0.95rem]">
+                    <Users className="size-4 text-accent-text" aria-hidden="true" />
+                    {project.team.label}
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt className="text-sm text-muted">Technologies</dt>
                 <dd className="mt-2">
@@ -222,12 +290,32 @@ export default function ProjectDetails() {
               </div>
               <div>
                 <dt className="text-sm text-muted">Repository</dt>
-                <dd className="mt-1 font-mono text-sm break-all">{repoName(project)}</dd>
+                <dd className={project.github ? 'mt-1 font-mono text-sm break-all' : 'mt-1 inline-flex items-center gap-2 text-sm text-muted'}>
+                  {!project.github && <Lock className="size-4" aria-hidden="true" />}
+                  {repoName(project)}
+                </dd>
               </div>
             </dl>
-            <ButtonLink href={project.github} external className="w-full" icon={<GithubIcon className="size-[18px]" />}>
-              View on GitHub
-            </ButtonLink>
+            {(project.demo || project.github) && (
+              <div className="space-y-3">
+                {project.demo && (
+                  <ButtonLink href={project.demo} external className="w-full" icon={<Globe className="size-[18px]" aria-hidden="true" />}>
+                    Live demo
+                  </ButtonLink>
+                )}
+                {project.github && (
+                  <ButtonLink
+                    href={project.github}
+                    external
+                    variant={project.demo ? 'secondary' : 'primary'}
+                    className="w-full"
+                    icon={<GithubIcon className="size-[18px]" />}
+                  >
+                    View on GitHub
+                  </ButtonLink>
+                )}
+              </div>
+            )}
           </div>
         </aside>
       </div>
