@@ -102,7 +102,7 @@ export function MobileMenu({ open, onClose, active, returnFocusRef }: MobileMenu
               <GithubIcon className="size-[18px]" />
             </a>
             <SectionLink section="contact" onNavigate={onClose} className={buttonClasses('primary', 'md', 'flex-1')}>
-              Let’s Talk
+              Contact me
             </SectionLink>
           </div>
         </m.div>

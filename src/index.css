@@ -23,55 +23,61 @@
   --color-accent-fg: var(--accent-fg);
   --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
 }
 
 @layer base {
-  /* Light theme */
+  /* Light theme: cool mist paper, mangrove green, a little sunlight */
   :root {
     color-scheme: light;
-    --bg: #f6f7fa;
+    --bg: #f1f5f3;
     --surface: #ffffff;
-    --elevated: #eef0f5;
-    --line: rgb(13 15 20 / 0.1);
-    --line-strong: rgb(13 15 20 / 0.18);
-    --fg: #0d0f14;
-    --muted: #4a5163;
-    --faint: #5d6475;
-    --accent: #3a50f0;
-    --accent-hover: #2f43d8;
+    --elevated: #e5ece9;
+    --line: rgb(15 40 34 / 0.11);
+    --line-strong: rgb(15 40 34 / 0.2);
+    --fg: #0f201d;
+    --muted: #465955;
+    --faint: #586b67;
+    --accent: #17704f;
+    --accent-hover: #115c40;
     --accent-fg: #ffffff;
-    --accent-text: #2a3bd0;
-    --accent-soft: rgb(58 80 240 / 0.09);
-    --grid: rgb(13 15 20 / 0.055);
-    --syn-kw: #2a3bd0;
-    --syn-str: #137a4a;
-    --syn-prop: #1a1d26;
-    --syn-punc: #5a6174;
-    --shadow-panel: 0 30px 70px -34px rgb(30 41 110 / 0.35), 0 2px 6px rgb(13 15 20 / 0.06);
+    --accent-text: #136447;
+    --accent-soft: rgb(23 112 79 / 0.09);
+    --sun: #a86a00;
+    --sun-soft: rgb(240 181 66 / 0.18);
+    --grid: rgb(15 40 34 / 0.05);
+    --syn-kw: #136447;
+    --syn-str: #8a5a00;
+    --syn-prop: #1a2a27;
+    --syn-punc: #586b67;
+    --shadow-panel: 0 24px 60px -36px rgb(10 50 40 / 0.35), 0 1px 3px rgb(15 32 29 / 0.06);
   }
 
-  /* Dark theme (default) */
+  /* Dark theme (default): tideline teal */
   :root.dark {
     color-scheme: dark;
-    --bg: #0d0f14;
-    --surface: #12151c;
-    --elevated: #181c26;
-    --line: rgb(255 255 255 / 0.09);
-    --line-strong: rgb(255 255 255 / 0.16);
-    --fg: #f2f4f8;
-    --muted: #a5acbb;
-    --faint: #8c93a3;
-    --accent: #4d63ff;
-    --accent-hover: #4057f6;
-    --accent-fg: #ffffff;
-    --accent-text: #98a8ff;
-    --accent-soft: rgb(77 99 255 / 0.16);
-    --grid: rgb(255 255 255 / 0.05);
-    --syn-kw: #98a8ff;
-    --syn-str: #8fdcb0;
-    --syn-prop: #e4e8f0;
-    --syn-punc: #8791a6;
-    --shadow-panel: 0 40px 90px -40px rgb(77 99 255 / 0.5), 0 2px 8px rgb(0 0 0 / 0.4);
+    --bg: #0e1d21;
+    --surface: #13262b;
+    --elevated: #1a3036;
+    --line: rgb(214 235 228 / 0.1);
+    --line-strong: rgb(214 235 228 / 0.19);
+    --fg: #e9f1ee;
+    --muted: #a3b5b0;
+    --faint: #8ca19b;
+    --accent: #45b88b;
+    --accent-hover: #5cc89d;
+    --accent-fg: #06201a;
+    --accent-text: #7fd6b0;
+    --accent-soft: rgb(69 184 139 / 0.14);
+    --sun: #f0b542;
+    --sun-soft: rgb(240 181 66 / 0.14);
+    --grid: rgb(214 235 228 / 0.045);
+    --syn-kw: #7fd6b0;
+    --syn-str: #f0c46a;
+    --syn-prop: #dbe7e3;
+    --syn-punc: #8ca19b;
+    --shadow-panel: 0 30px 70px -40px rgb(0 0 0 / 0.7), 0 1px 3px rgb(0 0 0 / 0.3);
   }
 
   *,
@@ -105,19 +111,21 @@
   h2,
   h3,
   h4 {
-    font-weight: 620;
-    letter-spacing: -0.02em;
+    font-weight: 640;
+    letter-spacing: -0.012em;
     text-wrap: balance;
   }
 
-  h1 {
-    font-stretch: 90%;
-    letter-spacing: -0.04em;
+  /* Display type: Mona Sans at its wide setting, like civic signage. */
+  h1,
+  h2 {
+    font-stretch: 118%;
+    font-weight: 720;
+    letter-spacing: -0.022em;
   }
 
-  h2 {
-    font-stretch: 94%;
-    letter-spacing: -0.03em;
+  h3 {
+    font-stretch: 106%;
   }
 
   p {
@@ -189,30 +197,15 @@
     animation: shimmer 1.5s linear infinite;
   }
 
-  .hero-grid {
+  /* Contour lines behind the hero: a nod to the maps in the systems, kept faint. */
+  .hero-contours {
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image:
-      linear-gradient(to right, var(--grid) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-    background-size: 56px 56px;
-    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 72% 28%, #000 20%, transparent 74%);
-    mask-image: radial-gradient(ellipse 85% 75% at 72% 28%, #000 20%, transparent 74%);
-  }
-
-  .hero-glow {
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    right: -10rem;
-    top: -8rem;
-    height: 40rem;
-    width: 40rem;
-    border-radius: 9999px;
-    background: radial-gradient(closest-side, color-mix(in oklab, var(--accent) 26%, transparent), transparent);
-    opacity: 0.7;
+    background-image: repeating-radial-gradient(circle at 88% 8%, transparent 0 46px, var(--grid) 46px 47px);
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 85% 10%, #000 10%, transparent 70%);
+    mask-image: radial-gradient(ellipse 70% 80% at 85% 10%, #000 10%, transparent 70%);
   }
 
   .caret {

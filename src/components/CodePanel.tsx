@@ -102,7 +102,7 @@ export function CodePanel() {
         <FloatingBadge key={floater.name} {...floater} />
       ))}
 
-      <div className="overflow-hidden rounded-2xl border border-line-strong bg-surface/90 shadow-[var(--shadow-panel)] backdrop-blur">
+      <div className="overflow-hidden rounded-[1.25rem] border border-line-strong bg-surface/90 shadow-[var(--shadow-panel)] backdrop-blur">
         <div className="flex items-center gap-4 border-b border-line bg-elevated/40 pr-4 pl-4">
           <div aria-hidden="true" className="flex gap-1.5">
             <span className="size-2.5 rounded-full bg-line-strong" />
