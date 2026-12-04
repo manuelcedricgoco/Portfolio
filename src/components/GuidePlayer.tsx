@@ -41,7 +41,7 @@ export function GuidePlayer({ guides, projectTitle }: GuidePlayerProps) {
           className="aspect-video w-full bg-black object-contain"
         />
         <figcaption className="flex items-center gap-2 border-t border-line bg-surface px-4 py-2.5 text-sm">
-          <span className="font-mono text-xs text-faint tabular-nums">
+          <span className="text-xs font-medium text-faint tabular-nums">
             {String(active + 1).padStart(2, '0')}/{String(guides.length).padStart(2, '0')}
           </span>
           <span className="font-medium">{current.title}</span>
@@ -67,7 +67,7 @@ export function GuidePlayer({ guides, projectTitle }: GuidePlayerProps) {
               >
                 <span
                   className={cn(
-                    'grid size-7 shrink-0 place-items-center rounded-full font-mono text-xs tabular-nums',
+                    'grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold tabular-nums',
                     selected ? 'bg-accent text-accent-fg' : 'bg-elevated',
                   )}
                 >

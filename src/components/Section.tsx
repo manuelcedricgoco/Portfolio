@@ -7,16 +7,21 @@ type SectionProps = {
   labelledBy: string;
   children: ReactNode;
   className?: string;
+  /** "band" sets the section on the surface colour to separate it from its neighbours */
+  tone?: 'plain' | 'band';
 };
 
-export function Section({ id, labelledBy, children, className }: SectionProps) {
+export function Section({ id, labelledBy, children, className, tone = 'plain' }: SectionProps) {
   return (
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn('relative [scroll-margin-top:-3rem] py-20 sm:py-24 lg:py-28', className)}
+      className={cn(
+        'relative [scroll-margin-top:-3rem] py-20 sm:py-24 lg:py-28',
+        tone === 'band' && 'border-y border-line bg-surface',
+        className,
+      )}
     >
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-line-strong to-transparent" />
       <div className="container-page">{children}</div>
     </section>
   );

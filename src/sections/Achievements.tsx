@@ -21,7 +21,7 @@ function AchievementCard({ item, onOpen }: { item: Achievement; onOpen: () => vo
   const Icon = item.kind === 'award' ? Medal : Award;
   return (
     <RevealListItem>
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_28px_60px_-34px_var(--accent)]">
+      <article className="group flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-line bg-surface transition-colors duration-300 hover:border-accent/60">
         <button
           type="button"
           onClick={onOpen}
@@ -35,15 +35,15 @@ function AchievementCard({ item, onOpen }: { item: Achievement; onOpen: () => vo
             imgClassName="object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
           <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface/90 px-2.5 py-1 text-xs font-medium text-fg backdrop-blur">
-            <Icon className="size-3.5 text-accent-text" aria-hidden="true" />
+            <Icon className="size-3.5 text-sun" aria-hidden="true" />
             {item.badge}
           </span>
         </button>
         <div className="flex flex-1 flex-col p-5">
-          <h4 className="text-base leading-snug font-semibold">{item.title}</h4>
+          <h4 className="text-[1.05rem] leading-snug font-semibold">{item.title}</h4>
           <p className="mt-1.5 text-sm text-muted">{item.issuer}</p>
           <p className="mt-3 text-sm text-muted">{item.detail}</p>
-          <p className="mt-auto pt-4 font-mono text-xs text-accent-text">{item.date}</p>
+          <p className="mt-auto pt-4 text-sm font-medium text-accent-text">{item.date}</p>
         </div>
       </article>
     </RevealListItem>
@@ -75,7 +75,7 @@ export function Achievements() {
       />
       <div className="space-y-14">
         {renderGroup('Academic Awards', awards, 'sm:grid-cols-2 lg:grid-cols-3')}
-        {renderGroup('Certificates', certificates, 'sm:grid-cols-2 lg:grid-cols-4')}
+        {renderGroup('Certificates', certificates, 'sm:grid-cols-2 lg:grid-cols-3')}
       </div>
 
       <ImageLightbox
