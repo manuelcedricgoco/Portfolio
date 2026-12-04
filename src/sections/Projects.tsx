@@ -19,12 +19,12 @@ export function Projects() {
     <Section id="projects" labelledBy="projects-title">
       <SectionHeading
         id="projects-title"
-        title="Featured Projects"
+        title="Selected Work"
         description="Real systems built for schools, barangays, environmental programs, and public infrastructure, plus a team-built mobile app. Open a case study for the problem, solution, features, screenshots, and how-to videos."
       />
 
       <Reveal>
-        <div role="group" aria-label="Filter projects by category" className="mb-8 flex flex-wrap gap-2">
+        <div role="group" aria-label="Filter projects by category" className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {PROJECT_FILTERS.map((option) => {
             const selected = filter === option;
             return (
@@ -34,8 +34,8 @@ export function Projects() {
                 aria-pressed={selected}
                 onClick={() => setFilter(option)}
                 className={cn(
-                  'relative rounded-full border px-4 py-1.5 text-sm font-medium transition-colors',
-                  selected ? 'border-transparent text-accent-fg' : 'border-line text-muted hover:border-line-strong hover:text-fg',
+                  'relative shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors',
+                  selected ? 'border-transparent text-accent-fg' : 'border-line text-muted hover:border-accent/60 hover:text-fg',
                 )}
               >
                 {selected && (
@@ -67,7 +67,7 @@ export function Projects() {
       </ul>
 
       {visible.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-line-strong p-10 text-center">
+        <div className="rounded-[1.25rem] border border-dashed border-line-strong p-10 text-center">
           <p className="font-medium">No projects in this category yet.</p>
           <Button variant="secondary" size="sm" className="mt-4" onClick={() => setFilter('All')}>
             Show all projects

@@ -6,12 +6,11 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const base =
-  'btn group/btn relative select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-[background-color,border-color,color,box-shadow,translate] duration-200 ease-out active:translate-y-px disabled:pointer-events-none disabled:opacity-50';
+  'btn group/btn relative select-none items-center justify-center gap-2 whitespace-nowrap rounded-[0.6rem] font-semibold transition-[background-color,border-color,color,box-shadow,translate] duration-200 ease-out active:translate-y-px disabled:pointer-events-none disabled:opacity-50';
 
 const variants: Record<ButtonVariant, string> = {
-  primary:
-    'bg-accent text-accent-fg shadow-[0_10px_28px_-14px_var(--accent)] hover:bg-accent-hover hover:shadow-[0_14px_32px_-14px_var(--accent)]',
-  secondary: 'border border-line-strong bg-surface/60 text-fg hover:border-accent/60 hover:bg-elevated',
+  primary: 'bg-accent text-accent-fg hover:bg-accent-hover',
+  secondary: 'border border-line-strong bg-transparent text-fg hover:border-accent hover:text-accent-text',
   ghost: 'text-muted hover:bg-elevated hover:text-fg',
 };
 

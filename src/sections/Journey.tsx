@@ -6,7 +6,7 @@ import { Education } from './Education';
 
 export function Journey() {
   return (
-    <Section id="journey" labelledBy="journey-title">
+    <Section id="journey" labelledBy="journey-title" tone="band">
       <div className="grid items-start gap-16 lg:grid-cols-12 lg:gap-14">
         <div className="min-w-0 lg:col-span-7">
           <SectionHeading

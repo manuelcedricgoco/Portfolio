@@ -63,14 +63,14 @@ export function Navbar() {
                     aria-current={isActive ? 'true' : undefined}
                     className={cn(
                       'relative block rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                      isActive ? 'text-accent-text' : 'text-muted hover:text-fg',
+                      isActive ? 'text-fg' : 'text-muted hover:text-fg',
                     )}
                   >
                     {isActive && (
                       <m.span
-                        layoutId="nav-active-pill"
+                        layoutId="nav-active-line"
                         aria-hidden="true"
-                        className="absolute inset-0 -z-10 rounded-md bg-accent-soft"
+                        className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-accent"
                         transition={{ type: 'spring', stiffness: 420, damping: 36 }}
                       />
                     )}
@@ -93,7 +93,7 @@ export function Navbar() {
             </a>
             <ThemeToggle />
             <SectionLink section="contact" className={buttonClasses('primary', 'sm', 'ml-1 hidden md:inline-flex')}>
-              Let’s Talk
+              Contact me
             </SectionLink>
             <button
               ref={menuButtonRef}

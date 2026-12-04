@@ -6,6 +6,7 @@ import wifi from '@/assets/images/achievements/04-wifi-configuration-and-ip-addr
 import figma from '@/assets/images/achievements/05-figma-101-ui-ux-design.webp';
 import webDev from '@/assets/images/achievements/06-web-development-fundamentals.webp';
 import asys from '@/assets/images/achievements/07-a-sys-online-seminar.webp';
+import itBeyondTech from '@/assets/images/achievements/08-it-beyond-tech-ethics-growth-real-world-insights.webp';
 
 const OMSC = 'Occidental Mindoro State College';
 const EPCPS = 'Ethel Programming Computer Programming Services';
@@ -45,6 +46,16 @@ export const awards: Achievement[] = [
 ];
 
 export const certificates: Achievement[] = [
+  {
+    id: 'it-beyond-tech',
+    kind: 'certificate',
+    title: 'IT Beyond Tech: Ethics, Growth, and Real-World Insights',
+    issuer: 'Occidental Mindoro State University, Mamburao Campus · BSIT',
+    date: 'November 26, 2026',
+    badge: 'Participation',
+    detail: 'Webinar conducted under the subject Social and Professional Issues at OMSU Mamburao Campus.',
+    image: itBeyondTech,
+  },
   {
     id: 'wifi-ip-address',
     kind: 'certificate',

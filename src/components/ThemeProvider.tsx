@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { ThemeContext, type Theme } from '@/lib/theme-context';
 
 const STORAGE_KEY = 'mcg-theme';
-const META_COLOR: Record<Theme, string> = { dark: '#0d0f14', light: '#f6f7fa' };
+const META_COLOR: Record<Theme, string> = { dark: '#0e1d21', light: '#f1f5f3' };
 
 function readStoredTheme(): Theme {
   try {

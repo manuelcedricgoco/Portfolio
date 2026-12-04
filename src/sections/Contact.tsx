@@ -37,7 +37,7 @@ function SetupHint({ field }: { field: string }) {
 
 export function Contact() {
   return (
-    <Section id="contact" labelledBy="contact-title">
+    <Section id="contact" labelledBy="contact-title" tone="band">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="min-w-0 lg:col-span-5">
           <SectionHeading id="contact-title" title={profile.contact.title} description={profile.contact.text} size="compact" />
@@ -80,7 +80,7 @@ export function Contact() {
         </div>
 
         <Reveal className="min-w-0 lg:col-span-7" delay={0.1}>
-          <div className="rounded-2xl border border-line-strong bg-surface p-6 shadow-[var(--shadow-panel)] sm:p-8">
+          <div className="rounded-[1.25rem] border border-line-strong bg-surface p-6 shadow-[var(--shadow-panel)] sm:p-8">
             <ContactForm />
           </div>
         </Reveal>
