@@ -6,6 +6,7 @@ import { GithubIcon } from '@/components/BrandIcons';
 import { ButtonLink, buttonClasses } from '@/components/Button';
 import { GuidePlayer } from '@/components/GuidePlayer';
 import { ImageLightbox } from '@/components/ImageLightbox';
+import { PhoneFrame, PhoneShowcase } from '@/components/PhoneShowcase';
 import { ProjectVideo } from '@/components/ProjectVideo';
 import { ProjectVisual } from '@/components/ProjectVisual';
 import { SectionLink } from '@/components/SectionLink';
@@ -68,6 +69,7 @@ export default function ProjectDetails() {
   const images = getProjectImages(project);
   const video = getProjectVideo(project);
   const guides = getProjectGuides(project);
+  const mobile = project.visual === 'mobile';
   const adjacent = getAdjacentProjects(project.slug);
   const id = (name: string) => `${project.slug}-${name}`;
 
@@ -130,9 +132,11 @@ export default function ProjectDetails() {
         </div>
       </header>
 
-      <div className="mt-12 overflow-hidden rounded-2xl border border-line-strong shadow-[var(--shadow-panel)]">
+      <div className="mt-12 overflow-hidden rounded-[1.25rem] border border-line-strong shadow-[var(--shadow-panel)]">
         {video ? (
           <ProjectVideo video={video} label={`${project.title} demo`} className="aspect-[2/1] w-full" />
+        ) : mobile && images[0] ? (
+          <PhoneShowcase images={images} title={project.title} eager className="aspect-[4/3] w-full sm:aspect-[2/1]" />
         ) : images[0] ? (
           <button
             type="button"
@@ -153,7 +157,7 @@ export default function ProjectDetails() {
             <p className="max-w-[66ch] text-base text-muted sm:text-lg">{project.overview}</p>
           </CaseSection>
 
-          <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+          <div className="grid gap-px overflow-hidden rounded-[1.25rem] border border-line bg-line sm:grid-cols-2">
             <section aria-labelledby={id('problem')} className="bg-surface p-6">
               <h2 id={id('problem')} className="text-xl font-semibold">
                 Problem
@@ -190,7 +194,7 @@ export default function ProjectDetails() {
                   <GuidePlayer guides={guides} projectTitle={project.title} />
                 </>
               ) : (
-                <div className="rounded-2xl border border-dashed border-line-strong p-8 text-center">
+                <div className="rounded-[1.25rem] border border-dashed border-line-strong p-8 text-center">
                   <Video className="mx-auto size-6 text-faint" aria-hidden="true" />
                   <p className="mt-3 font-medium">How-to videos coming soon.</p>
                   {project.mediaNote && <p className="mx-auto mt-2 max-w-[52ch] text-sm text-muted">{project.mediaNote}</p>}
@@ -221,7 +225,23 @@ export default function ProjectDetails() {
           </div>
 
           <CaseSection id={id('screenshots')} title="Screenshots">
-            {images.length > 0 ? (
+            {images.length > 0 && mobile ? (
+              <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3">
+                {images.map((image, index) => (
+                  <li key={image.src}>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex(index)}
+                      aria-label={`Open screenshot: ${image.caption}`}
+                      className="group block w-full cursor-zoom-in text-left"
+                    >
+                      <PhoneFrame image={image} alt={`${project.title}: ${image.caption}`} className="transition-colors group-hover:border-accent/60" />
+                      <span className="mt-3 block text-center text-sm text-muted">{image.caption}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : images.length > 0 ? (
               <ul className="grid gap-5 sm:grid-cols-2">
                 {images.map((image, index) => (
                   <li key={image.src}>
@@ -243,7 +263,7 @@ export default function ProjectDetails() {
                 ))}
               </ul>
             ) : (
-              <div className="rounded-2xl border border-dashed border-line-strong p-8 text-center">
+              <div className="rounded-[1.25rem] border border-dashed border-line-strong p-8 text-center">
                 <ImageIcon className="mx-auto size-6 text-faint" aria-hidden="true" />
                 <p className="mt-3 font-medium">Screenshots coming soon.</p>
                 {import.meta.env.DEV && (
@@ -257,7 +277,7 @@ export default function ProjectDetails() {
         </div>
 
         <aside aria-label="Project summary" className="min-w-0 lg:col-span-4">
-          <div className="space-y-6 rounded-2xl border border-line bg-surface p-6 lg:sticky lg:top-24">
+          <div className="space-y-6 rounded-[1.25rem] border border-line bg-surface p-6 lg:sticky lg:top-24">
             <dl className="space-y-5">
               <div>
                 <dt className="text-sm text-muted">Type</dt>
@@ -290,7 +310,7 @@ export default function ProjectDetails() {
               </div>
               <div>
                 <dt className="text-sm text-muted">Repository</dt>
-                <dd className={project.github ? 'mt-1 font-mono text-sm break-all' : 'mt-1 inline-flex items-center gap-2 text-sm text-muted'}>
+                <dd className={project.github ? 'mt-1 text-sm font-medium break-all' : 'mt-1 inline-flex items-center gap-2 text-sm text-muted'}>
                   {!project.github && <Lock className="size-4" aria-hidden="true" />}
                   {repoName(project)}
                 </dd>
@@ -321,7 +341,7 @@ export default function ProjectDetails() {
       </div>
 
       {adjacent && (
-        <nav aria-label="More projects" className="mt-20 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+        <nav aria-label="More projects" className="mt-20 grid gap-px overflow-hidden rounded-[1.25rem] border border-line bg-line sm:grid-cols-2">
           <Link to={`/projects/${adjacent.prev.slug}`} className="group bg-surface p-6 transition-colors hover:bg-elevated">
             <span className="flex items-center gap-2 text-sm text-muted">
               <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" aria-hidden="true" />

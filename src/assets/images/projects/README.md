@@ -8,7 +8,7 @@ src/assets/images/projects/
 ├── sems/    ← School Event Management System
 ├── bms/     ← Barangay Management System
 ├── mtpms/   ← Mangrove & Tree Planting Monitoring System
-└── rbim/    ← RBIM Mobile App (Enumerator) — not added yet; phone screenshots work fine here
+└── rbim/    ← RBIM Mobile App (Enumerator): portrait phone screenshots, shown in phone frames
 ```
 
 That's all — **no code changes needed.** Images are discovered automatically.

@@ -46,7 +46,7 @@ export function GithubSection() {
         </div>
 
         <Reveal className="min-w-0 lg:col-span-7">
-          <div className="overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[var(--shadow-panel)]">
+          <div className="overflow-hidden rounded-[1.25rem] border border-line-strong bg-surface shadow-[var(--shadow-panel)]">
             <div className="flex items-center gap-3 border-b border-line px-5 py-4">
               <span className="grid size-10 place-items-center rounded-full border border-line bg-elevated">
                 <GithubIcon className="size-5" />

@@ -304,7 +304,7 @@ export const projects: Project[] = [
       'Collaborating in a team: shared conventions, documentation, and a shared Git repository.',
     ],
     repoNote: 'Private team repository',
-    mediaNote: 'Screenshots and walkthroughs of the mobile app are being prepared and will be added here.',
+    mediaNote: 'Walkthrough videos and more screens of the mobile app will be added here.',
   },
 ];
 

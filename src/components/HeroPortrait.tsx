@@ -12,7 +12,7 @@ export function HeroPortrait() {
         aria-hidden="true"
         className="absolute -inset-3 -z-10 rounded-[1.75rem] bg-accent/20 blur-2xl"
       />
-      <div className="rounded-2xl border border-line-strong bg-surface p-1.5 shadow-[var(--shadow-panel)]">
+      <div className="rounded-[1.25rem] border border-line-strong bg-surface p-1.5 shadow-[var(--shadow-panel)]">
         <SmartImage
           src={portrait}
           alt={`Portrait of ${profile.name}`}
