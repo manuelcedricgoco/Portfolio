@@ -1,4 +1,4 @@
-import { Bell, Code, CodeXml, QrCode, ScanFace, type LucideIcon } from 'lucide-react';
+import { ArrowLeftRight, Bell, Code, CodeXml, FileText, Navigation, QrCode, Rotate3d, ScanFace, type LucideIcon } from 'lucide-react';
 import { techIconPaths } from '@/assets/icons/techIcons';
 
 /** Display names that share another technology's glyph. */
@@ -6,6 +6,8 @@ const ALIASES: Record<string, string> = {
   'React Vite': 'Vite',
   'Node.js / Express': 'Node.js',
   'React Native': 'React',
+  'React Native CLI': 'React',
+  'Supabase (PostgreSQL)': 'Supabase',
   'MySQL / MariaDB': 'MySQL',
 };
 
@@ -15,6 +17,10 @@ const FALLBACKS: Record<string, LucideIcon> = {
   'QR Code': QrCode,
   SweetAlert2: Bell,
   'face-api.js': ScanFace,
+  Pannellum: Rotate3d,
+  PDFKit: FileText,
+  'React Navigation': Navigation,
+  Axios: ArrowLeftRight,
 };
 
 /** Glyphs not drawn on the default 24×24 grid. */

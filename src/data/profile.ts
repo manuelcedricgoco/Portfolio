@@ -39,6 +39,8 @@ export const profile: Profile = {
     'PHP',
     'MySQL',
     'React Native',
+    'Node.js / Express',
+    'Supabase',
     'Git',
     'GitHub',
     'Tailwind CSS',
@@ -48,7 +50,7 @@ export const profile: Profile = {
     title: 'Turning Ideas Into Working Systems',
     paragraphs: [
       'I’m a Bachelor of Science in Information Technology student with a focus on web and software development. I like taking a real workflow — events, records, reports — and turning it into a system people can actually use.',
-      'My projects focus on real organizational and community problems: a school event platform, a barangay management system, and an environmental monitoring tool. Each one started with a practical need, and each is built to be clear for the people who run it every day.',
+      'My projects focus on real organizational and community problems: a school event platform, a barangay management system, an environmental monitoring tool, and a transparency system for public infrastructure projects. I have also worked in a development team on a mobile survey app for barangay enumerators. Each one started with a practical need, and each is built to be clear for the people who run it every day.',
     ],
   },
 

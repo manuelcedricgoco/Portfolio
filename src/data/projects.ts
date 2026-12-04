@@ -11,6 +11,76 @@ import type { Project, ProjectFilter } from './types';
  */
 export const projects: Project[] = [
   {
+    slug: 'ipmats',
+    shortTitle: 'IPMATS',
+    title: 'Infrastructure Project Monitoring and Transparency System',
+    type: 'Monitoring System',
+    visual: 'map',
+    summary:
+      'InfraWatch PH: a transparency platform that tracks DPWH infrastructure projects in Occidental Mindoro, flags problems automatically, and lets the public follow every project with maps and 360° site photos.',
+    overview:
+      'IPMATS (InfraWatch PH) tracks DPWH infrastructure projects in Occidental Mindoro. DPWH personnel record each project, its construction phases, progress, finances, 360° site photos, and documents. The system checks every project automatically and gives it a Green, Yellow, or Red flag with reasons; auditors review the flags and record findings; and the public can browse every project, its location, and its 360° photos without an account.',
+    categories: ['Web', 'Monitoring Systems'],
+    technologies: [
+      'React',
+      'Vite',
+      'Tailwind CSS',
+      'Node.js / Express',
+      'Supabase',
+      'PostgreSQL',
+      'Leaflet',
+      'Chart.js',
+      'Pannellum',
+      'PDFKit',
+      'Docker',
+    ],
+    highlights: [
+      'Automatic Green / Yellow / Red project flags with reasons',
+      'Public portal with a project map and 360° site photos',
+      'Auditor review, findings, and PDF reports',
+    ],
+    features: [
+      'Public portal: live counters, project search and filters, a full project map, and a project drawer with a 360° viewer',
+      'Role-based staff workspace for DPWH Personnel, Auditors, PACC investigators, and Administrators',
+      'Project registration with a map picker limited to the Occidental Mindoro boundary',
+      'Construction phases weighted in whole points, with progress reports that need notes and 1–3 photos',
+      'Finance tracking: obligations, disbursements, variation orders, expenses, and liquidation',
+      '360° panorama uploads with GPS and capture-time checks from EXIF data and an offline upload queue',
+      'Automatic flag evaluation after every change and on a daily schedule (node-cron)',
+      'Auditor flag review, overrides with evidence, findings, and corrective actions',
+      'Per-project documents: contracts, programs of work, reports, and plans',
+      'Visual PDF reports with charts and a signature block (PDFKit)',
+      'Contractor directory with a good-standing badge based on project flags',
+      'Account approval queue with ID upload and an on-demand Gemini name check, plus append-only activity logs',
+    ],
+    security: [
+      'Supabase Row Level Security: the anonymous role cannot read flag reasons, findings, finances, or documents',
+      'Request validation with zod and HTTP hardening with helmet',
+      'Rate limiting with express-rate-limit',
+      'Private storage buckets for documents and ID images',
+      'New accounts start with no role and wait for admin approval',
+      'Projects can never be deleted: a database trigger refuses it, so records stay available for audits',
+    ],
+    problem:
+      'Information about public infrastructure projects is hard for citizens to follow, and delays, cost overruns, or missing progress are often noticed late. Staff, auditors, and investigators also work from separate records.',
+    solution:
+      'IPMATS puts every project in one system. DPWH personnel keep phases, progress, finances, photos, and documents up to date; the system flags projects that fall behind or go over budget; auditors review the flags and publish findings; and the public sees each project on a map with its status, flag, and 360° photos.',
+    role: 'Main developer: I built the React client, the Express API, and the Supabase database. Two collaborators contributed a few commits.',
+    challenges: [
+      'Deciding exactly what the public may see and enforcing it in both the API and the database (Row Level Security).',
+      'Checking that uploaded 360° photos were really taken at the project site, using GPS and capture time from EXIF data.',
+      'Designing flag rules that stay explainable: every Yellow or Red flag lists its reasons.',
+    ],
+    learned: [
+      'PostgreSQL with Supabase: migrations, Row Level Security, Auth, and Storage.',
+      'Building and validating a REST API in Express with zod.',
+      'Maps with Leaflet, 360° panoramas with Pannellum, and PDF reports with PDFKit.',
+      'Deploying a frontend and an API separately and packaging them with Docker.',
+    ],
+    github: 'https://github.com/manuelcedricgoco/ipmats-system',
+    demo: 'https://ipmats-system-client.vercel.app',
+  },
+  {
     slug: 'sems',
     shortTitle: 'SEMS',
     title: 'School Event Management System',
@@ -176,6 +246,66 @@ export const projects: Project[] = [
     ],
     github: 'https://github.com/manuelcedricgoco/Mangrove-and-Tree-Planting-Monitoring-System',
   },
+  {
+    slug: 'rbim',
+    shortTitle: 'RBIM',
+    title: 'RBIM Mobile App (Enumerator)',
+    type: 'Mobile App',
+    visual: 'mobile',
+    summary:
+      'An offline-first Android app for barangay enumerators of the Registry of Barangay Inhabitants and Migrants (RBIM) that records household and member surveys and syncs them to the server.',
+    overview:
+      'RBIM (Registry of Barangay Inhabitants and Migrants) is a demographic survey system that tracks census, migration, and household statistics in the barangay. This React Native app is used by enumerators, such as barangay health workers and barangay employees, to record households and their members in the field, even without a connection. Records are kept in a local SQLite database and synced to the server later.',
+    categories: ['Mobile', 'Team Projects'],
+    technologies: [
+      'React Native',
+      'TypeScript',
+      'SQLite',
+      'React Navigation',
+      'Axios',
+      'Firebase',
+      'Android',
+      'Jest',
+    ],
+    highlights: [
+      'Works offline with a local SQLite database',
+      'Guided household and member survey forms',
+      'Batch data sync and encrypted export',
+    ],
+    features: [
+      'Enumerator sign-in with forgot-password and OTP verification',
+      'Home screen with totals for surveyed households and unsynced records',
+      'Add Household: search for an existing household or start a guided survey',
+      'Add Member: add residents to a household with demographic details',
+      'Local SQLite database (op-sqlite) with versioned schema migrations',
+      'Data Sync: records grouped by date with Synced / Unsynced status, View, Sync, and Sync All',
+      'Encrypted export of the local data to a file on the device',
+      'Push notifications (Firebase Cloud Messaging and Notifee)',
+      'Profile, account settings, change password, and an in-app user guide',
+    ],
+    problem:
+      'Barangay enumerators survey households door to door, often where the mobile signal is weak. Paper forms and manual encoding are slow and lead to errors and duplicates.',
+    solution:
+      'The RBIM enumerator app lets enumerators fill in guided household and member forms on an Android phone, keeps everything in a local database while offline, and syncs the records to the RBIM server when a connection is available.',
+    role: 'Mobile developer (screens): I was one of the developers and built mobile app screens.',
+    team: {
+      label: 'Team project',
+      note: 'Built with a development team. I was one of the developers; my part was building screens of the mobile app.',
+    },
+    challenges: [
+      'Building long, multi-step survey forms that stay easy to use on a phone.',
+      'Keeping the screens in step with the offline-first local database and the sync flow.',
+      'Working in a shared codebase with other developers.',
+    ],
+    learned: [
+      'React Native CLI development and running the app on Android emulators and devices.',
+      'Navigation and screen structure with React Navigation.',
+      'How offline-first apps store data locally and sync it later.',
+      'Collaborating in a team: shared conventions, documentation, and a shared Git repository.',
+    ],
+    repoNote: 'Private team repository',
+    mediaNote: 'Screenshots and walkthroughs of the mobile app are being prepared and will be added here.',
+  },
 ];
 
 export function getProject(slug: string | undefined): Project | undefined {
@@ -196,7 +326,11 @@ export function filterProjects(filter: ProjectFilter): Project[] {
   return filter === 'All' ? projects : projects.filter((project) => project.categories.includes(filter));
 }
 
-/** Repository name from a GitHub URL, e.g. "SEMS". */
-export function repoName(project: Pick<Project, 'github'>): string {
+/** Repository name from a GitHub URL, e.g. "SEMS". Falls back to repoNote for private repositories. */
+export function repoName(project: Pick<Project, 'github' | 'repoNote'>): string {
+  if (!project.github) return project.repoNote ?? 'Private repository';
   return project.github.split('/').filter(Boolean).pop() ?? project.github;
 }
+
+/** Projects with a public repository, for the GitHub section. */
+export const publicRepoProjects = projects.filter((project): project is Project & { github: string } => Boolean(project.github));
