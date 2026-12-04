@@ -20,7 +20,7 @@ export function Projects() {
       <SectionHeading
         id="projects-title"
         title="Featured Projects"
-        description="Real systems built for schools, barangays, and environmental programs. Open a case study for the problem, solution, features, and source code."
+        description="Real systems built for schools, barangays, environmental programs, and public infrastructure, plus a team-built mobile app. Open a case study for the problem, solution, features, screenshots, and how-to videos."
       />
 
       <Reveal>

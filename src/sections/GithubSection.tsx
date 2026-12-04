@@ -5,7 +5,7 @@ import { Reveal } from '@/components/Reveal';
 import { Section } from '@/components/Section';
 import { SectionHeading } from '@/components/SectionHeading';
 import { profile } from '@/data/profile';
-import { projects, repoName } from '@/data/projects';
+import { publicRepoProjects, repoName } from '@/data/projects';
 
 /** Linguist-style dot colours for the languages the repositories are written in. */
 const LANGUAGE_COLORS: Record<string, string> = {
@@ -20,7 +20,7 @@ const normalize = (tech: string) => (tech === 'MySQL / MariaDB' ? 'MySQL' : tech
 
 // Static, derived from src/data/projects.ts — no GitHub API calls, nothing to keep in sync by hand.
 const usage = new Map<string, number>();
-for (const project of projects) {
+for (const project of publicRepoProjects) {
   for (const tech of new Set(project.technologies.map(normalize))) usage.set(tech, (usage.get(tech) ?? 0) + 1);
 }
 const columns = [...usage.entries()]
@@ -35,7 +35,7 @@ export function GithubSection() {
           <SectionHeading
             id="github-title"
             title="Code, Projects & Experiments"
-            description="Every featured system is open on GitHub, so you can read the source, the structure, and the commit history."
+            description="My own systems are open on GitHub, so you can read the source, the structure, and the commit history."
             size="compact"
           />
           <Reveal delay={0.1}>
@@ -67,7 +67,7 @@ export function GithubSection() {
             </div>
 
             <ul className="divide-y divide-line">
-              {projects.map((project) => {
+              {publicRepoProjects.map((project) => {
                 const languages = project.technologies.filter((tech) => tech in LANGUAGE_COLORS);
                 return (
                   <li key={project.slug} className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
@@ -121,7 +121,7 @@ export function GithubSection() {
                     </tr>
                   </thead>
                   <tbody>
-                    {projects.map((project) => {
+                    {publicRepoProjects.map((project) => {
                       const used = new Set(project.technologies.map(normalize));
                       return (
                         <tr key={project.slug}>
