@@ -7,12 +7,13 @@ src/assets/videos/guides/
 ├── ipmats/
 ├── sems/
 ├── bms/
-├── mtpms/
-└── rbim/     ← add the mobile app walkthroughs here
-    ├── 01-enumerator--sign-in.mp4
-    ├── 01-enumerator--sign-in-poster.webp   (optional still shown before playing)
-    └── 02-add-a-household.mp4
+└── mtpms/
+    ├── 01-volunteer--log-a-planting-record.mp4
+    ├── 01-volunteer--log-a-planting-record-poster.webp   (optional still shown before playing)
+    └── …
 ```
+
+RBIM is confidential: don't add recordings of it.
 
 - **Order:** files are sorted by name, so number them `01-`, `02-` …
 - **Title:** built from the file name; a double dash becomes a colon

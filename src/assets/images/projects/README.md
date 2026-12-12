@@ -7,9 +7,10 @@ src/assets/images/projects/
 ├── ipmats/  ← Infrastructure Project Monitoring and Transparency System
 ├── sems/    ← School Event Management System
 ├── bms/     ← Barangay Management System
-├── mtpms/   ← Mangrove & Tree Planting Monitoring System
-└── rbim/    ← RBIM Mobile App (Enumerator): portrait phone screenshots, shown in phone frames
+└── mtpms/   ← Mangrove & Tree Planting Monitoring System
 ```
+
+**RBIM Mobile App is confidential:** it has no folder here on purpose. Don't add screenshots of it.
 
 That's all — **no code changes needed.** Images are discovered automatically.
 
