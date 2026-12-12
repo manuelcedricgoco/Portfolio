@@ -27,8 +27,9 @@ Requires **Node 20.19+ or 22.12+** (a Vite requirement).
    contact form into a `mailto:` flow; without it the form explains that nothing was sent.
 2. **Screenshots and how-to videos** — screenshots live in `src/assets/images/projects/<slug>/` and
    how-to videos in `src/assets/videos/guides/<slug>/`. Both are picked up automatically (see the READMEs in
-   those folders). SEMS, BMS, MTPMS and IPMATS have both. RBIM has its login screen so far
-   (phone screenshots are shown in phone frames); its how-to videos still show a labelled placeholder.
+   those folders). SEMS, BMS, MTPMS and IPMATS have both. RBIM is confidential: it has no screenshots or
+   videos on purpose (`confidential` in `src/data/projects.ts`), and its case study shows labelled wireframes and an
+   app flow in words instead. Don't add RBIM images.
 3. **Case-study wording** — *My role*, *Challenges* and *What I learned* use neutral wording because the
    repositories can't answer them. Rewrite them in your own words in `src/data/projects.ts`.
 4. **Link previews** — copy your deployed address into `.env` as `VITE_SITE_URL=https://…` (no trailing

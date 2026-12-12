@@ -1,10 +1,18 @@
-export const PROJECT_FILTERS = ['All', 'Web', 'Mobile', 'Management Systems', 'Monitoring Systems', 'Team Projects', 'Academic Projects'] as const;
+export const PROJECT_FILTERS = [
+  "All",
+  "Web",
+  "Mobile",
+  "Management Systems",
+  "Monitoring Systems",
+  "Team Projects",
+  "Academic Projects",
+] as const;
 
 export type ProjectFilter = (typeof PROJECT_FILTERS)[number];
-export type ProjectCategory = Exclude<ProjectFilter, 'All'>;
+export type ProjectCategory = Exclude<ProjectFilter, "All">;
 
 /** Which wireframe the screenshot placeholder draws until real screenshots are added. */
-export type ProjectVisualKind = 'dashboard' | 'events' | 'map' | 'mobile';
+export type ProjectVisualKind = "dashboard" | "events" | "map" | "mobile";
 
 export type Project = {
   /** URL segment and screenshot folder name: /projects/<slug> ↔ src/assets/images/projects/<slug>/ */
@@ -45,9 +53,22 @@ export type Project = {
   demo?: string;
   /** Extra line shown in the "How to use" section until how-to videos are added */
   mediaNote?: string;
+  /**
+   * Set when screenshots and recordings must not be published (e.g. a confidential team project).
+   * The text explains why; the case study then shows wireframe illustrations and the app flow in words.
+   * Don't add images to src/assets/images/projects/<slug>/ for such a project.
+   */
+  confidential?: string;
+  /** Screen-by-screen walkthrough in words, shown as "App flow" in the case study */
+  flow?: Array<{ screen: string; detail: string }>;
 };
 
-export type SkillIconKey = 'monitor' | 'server' | 'smartphone' | 'wrench' | 'sparkles';
+export type SkillIconKey =
+  | "monitor"
+  | "server"
+  | "smartphone"
+  | "wrench"
+  | "sparkles";
 
 export type SkillCategory = {
   id: string;
@@ -57,7 +78,12 @@ export type SkillCategory = {
   items: string[];
 };
 
-export type ServiceIconKey = 'globe' | 'layers' | 'layout-dashboard' | 'palette' | 'smartphone';
+export type ServiceIconKey =
+  | "globe"
+  | "layers"
+  | "layout-dashboard"
+  | "palette"
+  | "smartphone";
 
 export type Service = {
   title: string;
@@ -110,7 +136,7 @@ export type Profile = {
   };
 };
 
-export type AchievementKind = 'award' | 'certificate';
+export type AchievementKind = "award" | "certificate";
 
 export type Achievement = {
   id: string;

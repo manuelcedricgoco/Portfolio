@@ -1,19 +1,19 @@
-import { m } from 'framer-motion';
-import { ArrowRight, Check, Users, Video } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { ButtonLink, buttonClasses } from '@/components/Button';
-import { PhoneShowcase } from '@/components/PhoneShowcase';
-import { ProjectVideo } from '@/components/ProjectVideo';
-import { ProjectVisual } from '@/components/ProjectVisual';
-import { SmartImage } from '@/components/SmartImage';
-import { Tag } from '@/components/Tag';
-import type { Project } from '@/data/types';
-import { prefetchProjectDetails } from '@/lib/routes';
-import { EASE } from '@/lib/variants';
-import { cn } from '@/utils/cn';
-import { getProjectGuides } from '@/utils/projectGuides';
-import { getProjectImages } from '@/utils/projectImages';
-import { getProjectVideo } from '@/utils/projectVideos';
+import { m } from "framer-motion";
+import { ArrowRight, Check, Users, Video } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ButtonLink, buttonClasses } from "@/components/Button";
+import { PhoneShowcase } from "@/components/PhoneShowcase";
+import { ProjectVideo } from "@/components/ProjectVideo";
+import { ProjectVisual } from "@/components/ProjectVisual";
+import { SmartImage } from "@/components/SmartImage";
+import { Tag } from "@/components/Tag";
+import type { Project } from "@/data/types";
+import { prefetchProjectDetails } from "@/lib/routes";
+import { EASE } from "@/lib/variants";
+import { cn } from "@/utils/cn";
+import { getProjectGuides } from "@/utils/projectGuides";
+import { getProjectImages } from "@/utils/projectImages";
+import { getProjectVideo } from "@/utils/projectVideos";
 
 const MAX_TAGS = 6;
 
@@ -25,10 +25,14 @@ type ProjectCardProps = {
   index?: number;
 };
 
-export function ProjectCard({ project, featured = false, index = 0 }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  featured = false,
+  index = 0,
+}: ProjectCardProps) {
   const images = getProjectImages(project);
   const cover = images[0];
-  const mobile = project.visual === 'mobile';
+  const mobile = project.visual === "mobile";
   const video = getProjectVideo(project);
   const guideCount = getProjectGuides(project).length;
   const to = `/projects/${project.slug}`;
@@ -43,22 +47,39 @@ export function ProjectCard({ project, featured = false, index = 0 }: ProjectCar
       tabIndex={-1}
       aria-hidden="true"
       className={cn(
-        'relative block shrink-0 overflow-hidden bg-elevated',
+        "relative block shrink-0 overflow-hidden bg-elevated",
         // Demo videos are 2:1, so their frame matches that ratio and nothing gets cropped.
-        video ? 'aspect-[2/1]' : 'aspect-[16/10]',
-        featuredVideo && 'lg:rounded-xl',
-        featured && !video && 'lg:aspect-auto lg:w-[56%]',
+        video ? "aspect-[2/1]" : "aspect-[16/10]",
+        featuredVideo && "lg:rounded-xl",
+        featured && !video && "lg:aspect-auto lg:w-[56%]",
       )}
     >
-      <div className={cn('absolute inset-0', !video && !mobile && 'transition-transform duration-700 ease-out group-hover:scale-[1.03]')}>
+      <div
+        className={cn(
+          "absolute inset-0",
+          !video &&
+            !mobile &&
+            "transition-transform duration-700 ease-out group-hover:scale-[1.03]",
+        )}
+      >
         {video ? (
           <ProjectVideo video={video} label={`${project.title} demo`} />
         ) : mobile && cover ? (
-          <PhoneShowcase images={images} title={project.title} className="size-full" />
+          <PhoneShowcase
+            images={images}
+            title={project.title}
+            className="size-full"
+          />
         ) : cover ? (
           <SmartImage src={cover.src} alt="" className="size-full" />
         ) : (
-          <ProjectVisual kind={project.visual} title={project.title} slug={project.slug} className="size-full" />
+          <ProjectVisual
+            kind={project.visual}
+            title={project.title}
+            slug={project.slug}
+            confidential={Boolean(project.confidential)}
+            className="size-full"
+          />
         )}
       </div>
       <span className="absolute top-3 right-3 flex flex-wrap justify-end gap-1.5">
@@ -68,7 +89,9 @@ export function ProjectCard({ project, featured = false, index = 0 }: ProjectCar
             {project.team.label}
           </span>
         )}
-        <span className="rounded-full border border-line-strong bg-surface/90 px-2.5 py-1 text-xs font-medium text-fg backdrop-blur">{project.type}</span>
+        <span className="rounded-full border border-line-strong bg-surface/90 px-2.5 py-1 text-xs font-medium text-fg backdrop-blur">
+          {project.type}
+        </span>
       </span>
     </Link>
   );
@@ -78,16 +101,16 @@ export function ProjectCard({ project, featured = false, index = 0 }: ProjectCar
       layout="position"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.5, ease: EASE, delay: index * 0.08 }}
-      className={cn(featured && 'lg:col-span-2')}
+      className={cn(featured && "lg:col-span-2")}
     >
       <article
         aria-labelledby={titleId}
         className={cn(
-          'group relative flex h-full overflow-hidden rounded-[1.25rem] border border-line bg-surface transition-colors duration-300 hover:border-accent/60',
-          featured ? 'flex-col lg:flex-row' : 'flex-col',
+          "group relative flex h-full overflow-hidden rounded-[1.25rem] border border-line bg-surface transition-colors duration-300 hover:border-accent/60",
+          featured ? "flex-col lg:flex-row" : "flex-col",
         )}
       >
         {featuredVideo ? (
@@ -98,8 +121,17 @@ export function ProjectCard({ project, featured = false, index = 0 }: ProjectCar
               <ul className="hidden grid-cols-3 gap-3 lg:grid">
                 {images.slice(1, 4).map((image) => (
                   <li key={image.src}>
-                    <Link to={to} tabIndex={-1} aria-hidden="true" className="block overflow-hidden rounded-lg border border-line">
-                      <SmartImage src={image.src} alt="" className="aspect-[16/10] w-full" />
+                    <Link
+                      to={to}
+                      tabIndex={-1}
+                      aria-hidden="true"
+                      className="block overflow-hidden rounded-lg border border-line"
+                    >
+                      <SmartImage
+                        src={image.src}
+                        alt=""
+                        className="aspect-[16/10] w-full"
+                      />
                     </Link>
                   </li>
                 ))}
@@ -111,8 +143,13 @@ export function ProjectCard({ project, featured = false, index = 0 }: ProjectCar
         )}
 
         <div className="flex flex-1 flex-col p-5 sm:p-6 lg:p-7">
-          <p className="text-sm font-semibold text-accent-text">{project.shortTitle}</p>
-          <h3 id={titleId} className="mt-1 text-xl leading-tight font-bold [font-stretch:112%] sm:text-[1.45rem]">
+          <p className="text-sm font-semibold text-accent-text">
+            {project.shortTitle}
+          </p>
+          <h3
+            id={titleId}
+            className="mt-1 text-xl leading-tight font-bold [font-stretch:112%] sm:text-[1.45rem]"
+          >
             <Link
               to={to}
               onPointerEnter={prefetchProjectDetails}
@@ -123,12 +160,19 @@ export function ProjectCard({ project, featured = false, index = 0 }: ProjectCar
             </Link>
           </h3>
           <p className="mt-3 text-[0.95rem] text-muted">{project.summary}</p>
-          {project.team && <p className="mt-3 border-l-2 border-sun pl-3 text-sm text-muted">{project.team.note}</p>}
+          {project.team && (
+            <p className="mt-3 border-l-2 border-sun pl-3 text-sm text-muted">
+              {project.team.note}
+            </p>
+          )}
 
           <ul className="mt-4 space-y-2 text-sm text-muted">
             {project.highlights.map((point) => (
               <li key={point} className="flex gap-2">
-                <Check className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden="true" />
+                <Check
+                  className="mt-0.5 size-4 shrink-0 text-accent-text"
+                  aria-hidden="true"
+                />
                 {point}
               </li>
             ))}
@@ -153,13 +197,21 @@ export function ProjectCard({ project, featured = false, index = 0 }: ProjectCar
               onPointerEnter={prefetchProjectDetails}
               onFocus={prefetchProjectDetails}
               aria-label={`View case study: ${project.title}`}
-              className={buttonClasses('primary', 'md')}
+              className={buttonClasses("primary", "md")}
             >
               View Case Study
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover/btn:translate-x-1" aria-hidden="true" />
+              <ArrowRight
+                className="size-4 transition-transform duration-200 group-hover/btn:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
             {project.github && (
-              <ButtonLink href={project.github} external variant="secondary" aria-label={`${project.title} on GitHub (opens in a new tab)`}>
+              <ButtonLink
+                href={project.github}
+                external
+                variant="secondary"
+                aria-label={`${project.title} on GitHub (opens in a new tab)`}
+              >
                 GitHub
               </ButtonLink>
             )}
@@ -171,7 +223,7 @@ export function ProjectCard({ project, featured = false, index = 0 }: ProjectCar
                 className="inline-flex items-center gap-1.5 self-center rounded-sm text-sm text-muted underline-offset-2 transition-colors hover:text-accent-text hover:underline"
               >
                 <Video className="size-4" aria-hidden="true" />
-                {guideCount} how-to {guideCount === 1 ? 'video' : 'videos'}
+                {guideCount} how-to {guideCount === 1 ? "video" : "videos"}
               </Link>
             )}
           </div>
