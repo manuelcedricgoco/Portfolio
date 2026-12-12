@@ -6,9 +6,9 @@ import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type HtmlTagDescriptor, type Plugin } from 'vite';
 
 /**
- * Static hosts (GitHub Pages, Netlify, Vercel) serve /404.html for unknown paths.
+ * Static hosts such as GitHub Pages serve /404.html for unknown paths.
  * Copying index.html there lets deep links such as /projects/sems load the app
- * instead of showing a host-level "Not found" page.
+ * instead of showing a host-level "Not found" page. (Vercel uses the rewrite in vercel.json instead.)
  */
 function spaFallback(): Plugin {
   let outDir = 'dist';
@@ -27,7 +27,7 @@ function spaFallback(): Plugin {
 
 /**
  * Adds the canonical link and Open Graph / Twitter image URLs. Link previews need absolute URLs,
- * so set VITE_SITE_URL (e.g. https://your-name.github.io) in .env before you deploy.
+ * so set VITE_SITE_URL in .env, or deploy on Vercel, where the production domain is used automatically.
  */
 function siteMeta(siteUrl: string, base: string): Plugin {
   return {
@@ -53,12 +53,15 @@ function siteMeta(siteUrl: string, base: string): Plugin {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
-  
+  // On Vercel, fall back to the project's production domain so link previews work without editing .env.
+  const vercelUrl = env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : '';
+  const siteUrl = env.VITE_SITE_URL || vercelUrl;
+
   // Replace the dynamic base calculation with your exact repo name
 const base = '/';
   return {
     base,
-    plugins: [react(), tailwindcss(), siteMeta(env.VITE_SITE_URL ?? '', base), spaFallback()],
+    plugins: [react(), tailwindcss(), siteMeta(siteUrl, base), spaFallback()],
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },

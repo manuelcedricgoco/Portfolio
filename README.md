@@ -32,8 +32,9 @@ Requires **Node 20.19+ or 22.12+** (a Vite requirement).
    app flow in words instead. Don't add RBIM images.
 3. **Case-study wording** — *My role*, *Challenges* and *What I learned* use neutral wording because the
    repositories can't answer them. Rewrite them in your own words in `src/data/projects.ts`.
-4. **Link previews** — copy your deployed address into `.env` as `VITE_SITE_URL=https://…` (no trailing
-   slash) so the canonical link and Open Graph / Twitter image URLs are absolute.
+4. **Link previews** — on Vercel these use the production domain automatically. For a custom domain or
+   another host, set `VITE_SITE_URL=https://…` (no trailing slash) so the canonical link and Open Graph /
+   Twitter image URLs are absolute.
 5. **Check your public repos** — this site links to them. Make sure they don't contain database dumps,
    backups, or uploads with real personal data (for example `database/*.sql`, `backups/`, `uploads/`).
 
@@ -100,12 +101,18 @@ src/
 
 ## Deploying
 
-The output is a static site in `dist/`. `npm run build` also copies `index.html` to `404.html`, so deep links
-such as `/projects/sems` work on GitHub Pages, Netlify, and Vercel without extra rewrite rules.
+The site is hosted on **Vercel**. `vercel.json` holds the settings (Vite, `npm run build`, output `dist`), a rewrite
+so deep links such as `/projects/sems` load the app, and long-term caching for the hashed files in `/assets/`.
 
-- **Vercel / Netlify:** build command `npm run build`, output directory `dist`.
-- **GitHub Pages (project site):** set `VITE_BASE=/your-repo-name/` and `VITE_SITE_URL=https://your-name.github.io`
-  in `.env`, run `npm run build`, and publish `dist/`.
+1. On vercel.com, choose **Add New → Project** and import this GitHub repository. The settings are read from
+   `vercel.json`, so keep the defaults and deploy.
+2. Every push to `main` deploys to production; other branches and pull requests get preview links.
+3. Link previews: on Vercel the canonical link and Open Graph image use the project's production domain
+   automatically. To use a custom domain instead, set `VITE_SITE_URL=https://your-domain` (no trailing slash)
+   in the Vercel project's environment variables or in `.env`.
+
+`npm run build` also copies `index.html` to `404.html`, so the same `dist/` works on hosts that serve
+`404.html` for unknown paths, such as GitHub Pages.
 
 ## Credits
 
